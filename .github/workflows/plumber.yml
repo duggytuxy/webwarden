@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Publish Plumber score
+    name: Publish Plumber score and evidence
     if: >-
       github.repository == 'duggytuxy/webwarden' &&
       github.ref == 'refs/heads/main' &&
@@ -29,10 +29,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check the revision
-        run: test "$(git rev-parse --verify HEAD)" = "$GITHUB_SHA"
+      - name: Check the revision and isolate the analyzer output
+        id: prepare
+        shell: bash
+        run: |
+          test "$(git rev-parse --verify HEAD)" = "$GITHUB_SHA"
+          folder=$(mktemp -d "$RUNNER_TEMP/webwarden-plumber.XXXXXXXX")
+          echo "folder=$folder" >> "$GITHUB_OUTPUT"
       - name: Analyze workflows and publish the public Plumber score
         uses: getplumber/plumber@09facb2dc36d715eaa31dc0a4a97008cde99cf5e # v0.7.39
+        env:
+          PLUMBER_SCORE_PAYLOAD_OUT: ${{ steps.prepare.outputs.folder }}/score-payload.json
         with:
           verify-attestation: true
           min-points: 100
@@ -40,3 +47,31 @@ jobs:
           score-push: true
           upload-sarif: false
           upload-artifacts: false
+          output: ${{ steps.prepare.outputs.folder }}/report.json
+          pbom: ${{ steps.prepare.outputs.folder }}/pipeline.json
+          pbom-cyclonedx: ${{ steps.prepare.outputs.folder }}/cyclonedx.json
+          sarif: ${{ steps.prepare.outputs.folder }}/findings.sarif
+      - name: Verify the score and deliver the exact payload to Plumber Agent
+        id: deliver
+        env:
+          PLUMBER_OUTPUT: ${{ steps.prepare.outputs.folder }}
+        run: python3 -I .github/scripts/plumber-evidence.py
+      - name: Archive verified evidence and the delivery receipt
+        id: evidence
+        if: ${{ !cancelled() && steps.deliver.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plumber-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.prepare.outputs.folder }}/evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Link to the downloadable reports
+        if: ${{ !cancelled() && steps.evidence.outcome == 'success' }}
+        env:
+          ARTIFACT_URL: ${{ steps.evidence.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.evidence.outputs.artifact-digest }}
+        run: |
+          {
+            echo "[Download the Plumber evidence bundle]($ARTIFACT_URL)"
+            echo "GitHub artifact SHA-256 \`$ARTIFACT_DIGEST\`"
+          } >> "$GITHUB_STEP_SUMMARY"
