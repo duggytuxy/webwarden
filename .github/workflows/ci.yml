@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Verify browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the integration revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Verify the signed release tag
+        if: github.ref_type == 'tag'
+        run: python3 -I tools/release.py tag "$GITHUB_REF_NAME"
+      - name: Check project files and test the release tools
+        run: python3 -I tools/check.py
+
+  plumber:
+    name: Verify workflow security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the integration revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check workflow security with Plumber
+        uses: getplumber/plumber@09facb2dc36d715eaa31dc0a4a97008cde99cf5e # v0.7.39
+        with:
+          verify-attestation: true
+          min-points: 100
+          score-push: false
+          upload-sarif: false
+          upload-artifacts: false

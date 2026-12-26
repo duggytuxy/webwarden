@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem or a documentation error.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Omit secrets and personal data.
+        [Report suspected vulnerabilities privately](https://github.com/duggytuxy/webwarden/security/advisories/new).
+  - type: input
+    id: location
+    attributes:
+      label: Affected file, command or workflow
+      description: Include the commit ID and relevant tool versions if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic data. For a documentation error, link to the relevant passage.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true

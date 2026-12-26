@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/duggytuxy/webwarden/security/advisories/new
+    about: Share suspected security issues with the maintainers in a private advisory.

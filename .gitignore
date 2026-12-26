@@ -1,0 +1,9 @@
+/AGENTS.md
+/.signing/
+/.env
+/dist/
+/build/
+/target/
+/node_modules/
+__pycache__/
+*.py[cod]
