@@ -1,0 +1,42 @@
+name: Plumber Score
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: plumber-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish Plumber score
+    if: >-
+      github.repository == 'duggytuxy/webwarden' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.private == false &&
+      github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the revision
+        run: test "$(git rev-parse --verify HEAD)" = "$GITHUB_SHA"
+      - name: Analyze workflows and publish the public Plumber score
+        uses: getplumber/plumber@09facb2dc36d715eaa31dc0a4a97008cde99cf5e # v0.7.39
+        with:
+          verify-attestation: true
+          min-points: 100
+          score: true
+          score-push: true
+          upload-sarif: false
+          upload-artifacts: false

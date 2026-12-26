@@ -7,7 +7,12 @@ Keep details out of public issues, pull requests, comments and workflow logs.
 
 WEBwarden is in planning at `0.0.0`. There are no released browsers, binaries
 or supported release branches. Please report concerns about the current
-repository, including its workflows, tooling and release process.
+repository, including its workflows, tooling, bundled extension and release process.
+
+The [NETwarden package](docs/netwarden.md) is verified offline during staging.
+Changes to the upstream manifest, permissions, signer or extension ID require
+review. For a vulnerability in the extension itself, use [NETwarden’s private
+reporting channel](https://github.com/duggytuxy/netwarden/security/advisories/new).
 
 ## What to include
 

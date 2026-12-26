@@ -2,6 +2,10 @@
 
 [WEBwarden](../README.md) is in the design phase. The first milestone is a local experiment that can fail in a measurable way. No browser process, rendering engine or network interceptor ships in this revision.
 
+## NETwarden as an extension
+
+The [offline build](netwarden.md) includes the upstream NETwarden CRX and a preinstall policy. The proposed engine must support the Manifest V3 APIs it uses. The browser owns network enforcement and extension isolation. NETwarden supplies filtering rules through those APIs. It must remain removable and receive no privileged component access. An update must preserve the user's profile settings and any prior decision to remove it.
+
 ## One decision for each request
 
 Consider a page that loads a video from one host and sends analytics to another. While the player is running, the user allows a third site and a list refresh starts.
