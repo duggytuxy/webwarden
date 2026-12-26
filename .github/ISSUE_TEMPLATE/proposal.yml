@@ -1,0 +1,27 @@
+name: Design or feature proposal
+description: Suggest a change and explain how to evaluate it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Omit secrets and personal data.
+        [Report suspected vulnerabilities privately](https://github.com/duggytuxy/webwarden/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who needs this change, and what are they trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the change and how we could tell whether it solves the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Security and privacy
+      description: What permissions, data or trust boundaries would change?
