@@ -38,6 +38,14 @@
 
 These are development targets. Supported distributions and architectures will be listed once installation, updates and removal have been tested.
 
+## WEBwarden Professional
+
+A planned edition for businesses and public services will offer **volume licensing** and **custom enterprise extension development**. Teams could preview a policy before rollout, limit sensitive transfers to approved services and deploy signed internal extensions.
+
+The MIT browser will remain independent of enrollment. A dedicated relay outside GitHub will handle license management separately from browsing. Optional features will load on demand, with startup, memory and latency checks before rollout.
+
+[Explore the Professional roadmap](docs/professional.md)
+
 ## What should happen when you browse?
 
 Imagine watching a live stream when a filter update arrives. The next video segment should load, the next blocked tracker should stay blocked, and the player should keep its place. These are the first behaviors the prototype needs to demonstrate.
