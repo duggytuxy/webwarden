@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import netwarden
 import release
 
 ROOT = release.ROOT
@@ -52,7 +53,7 @@ def check_files():
     for name in tracked:
         path = ROOT / name
         require(not path.is_symlink() and path.is_file(), f"Unexpected path {name}")
-        if path.suffix == ".png":
+        if path.suffix == ".png" or name == f"bundled/netwarden/{netwarden.CRX}":
             continue
         data = path.read_text(encoding="utf-8")
         require("\u2014" not in data, f"Unsupported punctuation in {name}")

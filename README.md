@@ -5,27 +5,38 @@
 
 # WEBwarden
 
+[![Plumber Score](https://score.getplumber.io/github.com/duggytuxy/webwarden.svg)](https://score.getplumber.io/github.com/duggytuxy/webwarden)
 [![CI on main](https://github.com/duggytuxy/webwarden/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/duggytuxy/webwarden/actions/workflows/ci.yml?query=branch%3Amain)
 [![Project version](https://img.shields.io/badge/version-0.0.0-08795b)](VERSION)
 [![License](https://img.shields.io/badge/license-MIT-12665c)](LICENSE)
 [![Release signing](https://img.shields.io/badge/signing-OpenPGP-143e48)](docs/releases.md)
 
-**WEBwarden** is an open-source browser project exploring how to build [NETwarden](https://github.com/duggytuxy/netwarden) filtering into a new browser engine, **WardenCore**. The first question is practical. Can a browser keep blocking trackers while its rules change, without interrupting a video or forgetting a site you allowed?
+**WEBwarden** is an open-source browser project built around a proposed new engine, **WardenCore**, with [NETwarden](docs/netwarden.md) bundled as a regular browser extension. The first question is practical. Can a browser keep blocking trackers while its rules change, without interrupting a video or forgetting a site you allowed?
 
-[Design](docs/design.md) · [Roadmap](#roadmap) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release verification](docs/releases.md)
+[NETwarden](docs/netwarden.md) · [Platforms](#planned-platforms) · [Design](docs/design.md) · [Roadmap](#roadmap) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release verification](docs/releases.md)
 
 > [!NOTE]
 > **Pre-alpha · 0.0.0**
 >
-> WEBwarden and WardenCore are working names. This repository contains the design and release tools. There is no browser build to install yet. For protection in your current browser, [get NETwarden](https://netwarden.eu/).
+> WEBwarden and WardenCore are working names. The offline build stages the signed NETwarden extension for the future installer. There is no browser build to install yet. For protection in your current browser, [get NETwarden](https://netwarden.eu/).
 
 ## How the pieces fit together
 
 | Component | Role | Status |
 | --- | --- | --- |
 | **WEBwarden** | Let you inspect a blocked request, understand the decision and adjust protection for a site. | Browser design |
-| **WardenCore** | Evaluate each request against a consistent set of rules before it leaves the browser. | Proposed engine |
-| **[NETwarden](https://github.com/duggytuxy/netwarden)** | Provide the filtering model, site exceptions and real-world cases for comparison. | Available separately as a browser extension |
+| **WardenCore** | Host the extension APIs and enforce one consistent policy before a network request leaves the browser. | Proposed engine |
+| **[NETwarden](https://github.com/duggytuxy/netwarden)** | Supply local filtering, site exceptions and protection controls as a removable extension. | [Signed 0.2.14 package](docs/netwarden.md) included. Runtime pending |
+
+## Planned platforms
+
+| Platform | Initial package targets | Availability |
+| --- | --- | --- |
+| **Windows 11 25H2 and later** | `.exe` installer and `.msi` for managed deployment | First wave |
+| **Linux** | `.deb` and `.rpm` | First wave |
+| **macOS** | Format to be confirmed | No earlier than April 2027 |
+
+These are development targets. Supported distributions and architectures will be listed once installation, updates and removal have been tested.
 
 ## What should happen when you browse?
 
@@ -43,6 +54,8 @@ Imagine watching a live stream when a filter update arrives. The next video segm
 ## Roadmap
 
 - [x] **Project setup** · Establish the license, contribution process, automated checks and release signing.
+- [x] **Bundled extension** · Authenticate NETwarden offline and stage the preinstall files.
+- [ ] **Extension host** · Load the signed package in a regular profile and preserve the user’s choice to disable or remove it.
 - [ ] **Filtering prototype** · Replay synthetic requests against a local test server and compare the results with NETwarden.
 - [ ] **Engine integration** · Exercise redirects, subresources, site exceptions and rule updates under load.
 - [ ] **Browser preview** · Demonstrate the controls and publish compatibility, privacy and performance results before inviting users to test.
@@ -59,9 +72,10 @@ To check the repository, use Git, Python 3.11 or later and GnuPG 2.4 on Linux.
 git clone https://github.com/duggytuxy/webwarden.git
 cd webwarden
 python3 -I tools/check.py
+python3 -I tools/netwarden.py
 ```
 
-The checks cover the project files, artwork, public key and release tools. Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+The checks cover the project files, artwork, public keys, extension package and release tools. The second command prepares `build/extensions/netwarden/` without touching your browser profile. Read the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md) before opening a pull request.
 
 ## Release integrity
 

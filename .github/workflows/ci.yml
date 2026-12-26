@@ -24,8 +24,10 @@ jobs:
       - name: Verify the signed release tag
         if: github.ref_type == 'tag'
         run: python3 -I tools/release.py tag "$GITHUB_REF_NAME"
-      - name: Check project files and test the release tools
+      - name: Test release tools and project files
         run: python3 -I tools/check.py
+      - name: Verify and stage the offline NETwarden preinstall
+        run: python3 -I tools/netwarden.py
 
   plumber:
     name: Verify workflow security

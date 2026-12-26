@@ -1,0 +1,3 @@
+*.crx binary
+*.asc -text
+LICENSE -text
