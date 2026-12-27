@@ -1,8 +1,8 @@
 # Contributing to WEBwarden
 
-At version `0.0.0`, design proposals, documentation fixes and tests for the
-repository tools are especially useful. The browser and engine are still in
-planning.
+Version [0.0.1](docs/0.0.1.md) is a pre-alpha WardenCore lab. Use synthetic data. Review
+the [threat model](docs/threat-model.md) and [component inventory](docs/components.md)
+before changing the policy, trust boundaries or dependencies.
 
 Read the [code of conduct](CODE_OF_CONDUCT.md). For suspected vulnerabilities,
 follow the [security policy](SECURITY.md) before sharing any details.
@@ -19,7 +19,8 @@ test the proposed behavior. You can submit small fixes directly as pull requests
 2. Use English for source code, documentation and tests. Preserve the exact bytes
    of signatures, external evidence and test inputs that depend on them.
 3. Add a regression test for a fix. Run `python3 -I tools/check.py` from the
-   repository root and any tests specific to the change.
+   repository root. For engine changes, run the [full lab](docs/lab.md) and
+   record any missing platform coverage.
 4. [Sign every commit](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
    on every branch, including follow-up fixes. Use `git commit -S` and check that
    GitHub shows **Verified** for each commit.

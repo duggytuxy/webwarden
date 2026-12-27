@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/window">
+    <file alias="orbit.png">../branding/orbit/logo.png</file>
+    <file alias="en.json">../ui/en.json</file>
+    <file alias="fr.json">../ui/fr.json</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,38 @@
+[package]
+name = "wardencore"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+autobins = false
+description = "Local WEBwarden policy and isolation laboratory"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "replay"
+path = "src/bin/replay.rs"
+
+[[bin]]
+name = "isolation_probe"
+path = "src/bin/isolation_probe.rs"
+
+[[bin]]
+name = "renderer"
+path = "src/bin/renderer.rs"
+
+[[bin]]
+name = "render_lab"
+path = "src/bin/render_lab.rs"
+
+[[bin]]
+name = "controls"
+path = "src/bin/controls.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+overflow-checks = true
