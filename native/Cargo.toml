@@ -1,0 +1,22 @@
+[package]
+name = "wardencore-network"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+publish = false
+description = "Fixed loopback HTTPS service for the local WardenCore lab"
+
+[dependencies]
+socket2 = { version = "=0.6.7", default-features = false }
+wardencore = { path = ".." }
+rustls = { version = "=0.23.49", default-features = false, features = ["std", "ring"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.192"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+overflow-checks = true

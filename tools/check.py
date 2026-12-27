@@ -1,10 +1,12 @@
-"""Run repository checks and the release tool tests."""
+"""Run repository checks and offline Python tests."""
 from pathlib import Path
 import re
+from hashlib import sha256
 import struct
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -53,6 +55,11 @@ def check_files():
     for name in tracked:
         path = ROOT / name
         require(not path.is_symlink() and path.is_file(), f"Unexpected path {name}")
+        if name == "ui/jakarta.woff2":
+            require(sha256(path.read_bytes()).hexdigest() ==
+                    "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79"
+                    and "ui/OFL-plusjakartasans.txt" in tracked, "Check the UI font and its license")
+            continue
         if path.suffix == ".png" or name == f"bundled/netwarden/{netwarden.CRX}":
             continue
         data = path.read_text(encoding="utf-8")
@@ -66,6 +73,27 @@ def check_files():
                     require(str(target) in tracked, f"Missing target {dest} in {name}")
     require("version-" + release.version() + "-" in (ROOT / "README.md").read_text(),
             "Version badge is out of date")
+    package = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]
+    locked = tomllib.loads((ROOT / "Cargo.lock").read_text())["package"]
+    require(package["name"] == "wardencore" and package["version"] == release.version()
+            and package["license"] == "MIT" and package["publish"] is False,
+            "WardenCore metadata does not match the local laboratory")
+    require(locked == [{"name": "wardencore", "version": release.version()}],
+            "Review the Rust dependencies and version before changing the lockfile")
+    native = tomllib.loads((ROOT / "native/Cargo.toml").read_text())
+    require(native["package"]["name"] == "wardencore-network"
+            and native["package"]["version"] == release.version()
+            and native["package"]["license"] == "MIT" and native["package"]["publish"] is False
+            and native["lints"]["rust"]["unsafe_code"] == "forbid",
+            "Review the native service metadata")
+    require(native["dependencies"] == {
+        "wardencore": {"path": ".."},
+        "socket2": {"version": "=0.6.7", "default-features": False},
+        "rustls": {"version": "=0.23.49", "default-features": False, "features": ["std", "ring"]},
+    } and native["target"] == {"cfg(unix)": {"dependencies": {"libc": "=0.2.192"}}}
+            and sha256((ROOT / "native/Cargo.lock").read_bytes()).hexdigest()
+            == "d219e3ce7420aa3c6a443842be8bdeabcc16e0a5ab90132c6322302001532e9d",
+            "Review native dependencies, feature choices and advisory ranges before a lock change")
     require((ROOT / "LICENSE").read_text().startswith("MIT License\n"), "Expected the MIT License")
 
 

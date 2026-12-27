@@ -4,6 +4,7 @@
 /dist/
 /build/
 /target/
+/native/target/
 /node_modules/
 __pycache__/
 *.py[cod]

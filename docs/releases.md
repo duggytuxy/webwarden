@@ -1,6 +1,8 @@
 # Signed releases
 
-[WEBwarden](../README.md) starts at `0.0.0`. This is a development baseline. No release has been published for it.
+[WEBwarden 0.0.1](0.0.1.md) is the first source pre-release of the WardenCore lab. The initial `0.0.0` baseline was never released. There is no browser installer.
+
+The four maintainer assets are `webwarden-0.0.1-source.tar.gz`, `webwarden-0.0.1.source`, `SHA256SUMS` and `SHA256SUMS.asc`. The archive contains the tracked tree, including the signed NETwarden fixture. GitHub's automatic archives are outside the signed manifest. The verifier needs a Git clone with the signed tag and history, which the tar archive alone cannot provide.
 
 ## Trust the signing key
 
@@ -12,12 +14,12 @@ A4BD B7E9 0734 2B88 86AE  7768 AED0 BCD4 DD90 1701
 
 Use Git, GnuPG 2.4 and Python 3.11 or later on Linux. Keep private keys off CI runners. A verified GitHub commit by itself does not authenticate a downloaded package.
 
-## Verify a future release
+## Verify a release
 
 Start in a trusted, clean checkout. Fetch the expected tag, inspect its signature with Git using a trusted keyring and compare the signer and revision with the release announcement. Inspect changes to the verifier and public key before using a new revision. Replace the example tag with the exact version you expect.
 
 ```sh
-tag=v0.1.0
+tag=v0.0.1
 git fetch origin "refs/tags/$tag:refs/tags/$tag"
 git verify-tag --raw "$tag"
 ```
