@@ -45,7 +45,7 @@ The broker allows 1,024 concurrent tabs and 256 configured containers per mode. 
 
 ## Local verification on 26 December 2026
 
-The base is `034ddd221bc9228d33be81ea14a90f6b88fa68f41ecb9345247daa16720d4a2a`. SHA-256 of the full binary Git diff against that base excluding this file is `c2490335c464e727fa86435349ecb76676b5230dc10d649c89763343c2b523df`. The independently reviewed 31-file implementation delta against the preceding local tree has SHA-256 `9390a4bdced0edea8e0a188355ed862baf433b75656342274d80200815883ca3`. These are local changes, separate from the public Professional roadmap.
+The base is `034ddd221bc9228d33be81ea14a90f6b88fa68f41ecb9345247daa16720d4a2a`. SHA-256 of the full binary Git diff against that base excluding this file is `c2490335c464e727fa86435349ecb76676b5230dc10d649c89763343c2b523df`. The independently reviewed 31-file implementation delta against the preceding local tree has SHA-256 `9390a4bdced0edea8e0a188355ed862baf433b75656342274d80200815883ca3`. These are local changes, separate from the public roadmap for managed profiles.
 
 | Check | Result and boundary |
 | --- | --- |

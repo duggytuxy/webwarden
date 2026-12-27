@@ -40,13 +40,13 @@
 
 These are development targets. Supported distributions and architectures will be listed once installation, updates and removal have been tested.
 
-## WEBwarden Professional
+## Managed profiles
 
-A planned edition for businesses and public services will offer **volume licensing** and **custom enterprise extension development**. Teams could preview a policy before rollout, limit sensitive transfers to approved services and deploy signed internal extensions.
+WEBwarden is one [MIT-licensed browser](LICENSE). Anyone can build and use it without signing up. The roadmap includes optional work profiles for organizations that share devices or manage a fleet.
 
-The MIT browser will remain independent of enrollment. A dedicated relay outside GitHub will handle license management separately from browsing. Optional features will load on demand, with startup, memory and latency checks before rollout.
+Administrators could preview a rule, roll it out to a pilot group and check the result without collecting browsing history. Teams could also limit sensitive transfers to approved services and distribute signed extensions for internal tools.
 
-[Explore the Professional roadmap](docs/professional.md)
+[Explore the managed profile roadmap](docs/managed-profiles.md)
 
 ## What should happen when you browse?
 
